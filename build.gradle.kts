@@ -2,8 +2,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
-    kotlin("multiplatform") version "2.4.20"
-    kotlin("android") version "2.4.20" apply false
+    kotlin("multiplatform") version "2.5.0"
+    kotlin("android") version "2.5.0" apply false
     id("com.android.application") version "9.0.0" apply false
     id("com.android.library") version "9.0.0"
 }

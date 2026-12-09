@@ -1,12 +1,15 @@
 # Version catalog — every external library the project consumes is declared here.
-# WebGPU/dawn4k/Kalligraphie publish snapshots on the GraphiksSnapshots repository
-# (see settings.gradle.kts) under their own groups. The kffi HarfBuzz wasm bridge is
-# a Maven Central release: org.graphiks.kffi:harfbuzz-wasm-js 0.1.0 — the same version
+# The webgpu leaves (api, descriptors, browser, toolkit-core/surface/web) are consumed
+# as the Maven Central releases 0.1.0 — the same line the dawn4k publication depends on.
+# dawn4k itself stays a snapshot: org.graphiks.webgpu:dawn4k-webgpu-toolkit
+# 1.0.0-SNAPSHOT publishes on the GraphiksSnapshots repository (see settings.gradle.kts)
+# with Kotlin 2.5.0 and the kar.xz native packaging. The kffi HarfBuzz wasm bridge is a
+# Maven Central release: org.graphiks.kffi:harfbuzz-wasm-js 0.1.0 — the same version
 # Kalligraphie pulls transitively, and its .klib ships the kffi-harfbuzz-web.mjs /
 # hb.mjs loaders the wasm build extracts next to the bundle.
 
 [versions]
-webgpu = "0.1.0-SNAPSHOT"
+webgpu = "0.1.0"
 dawn4k = "1.0.0-SNAPSHOT"
 kalligraphie = "1.0.0-SNAPSHOT"
 kffi = "0.1.0"
