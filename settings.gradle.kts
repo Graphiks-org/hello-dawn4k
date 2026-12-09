@@ -36,6 +36,18 @@ dependencyResolutionManagement {
             metadataSources { artifact() }
             content { includeModule("com.yarnpkg", "yarn") }
         }
+        // The Kotlin plugin registers binaryen (wasm optimizer, com.github.webassembly:
+        // binaryen, fetched from GitHub releases) at the project level, which PREFER_SETTINGS
+        // ignores — same treatment as Node / Yarn: declare it here so resolution is hermetic.
+        //   https://github.com/WebAssembly/binaryen/releases/download/version_<v>/binaryen-version_<v>-<classifier>.tar.gz
+        ivy("https://github.com/WebAssembly/binaryen/releases/download") {
+            name = "Binaryen"
+            patternLayout {
+                artifact("version_[revision]/[artifact]-version_[revision]-[classifier].[ext]")
+            }
+            metadataSources { artifact() }
+            content { includeModule("com.github.webassembly", "binaryen") }
+        }
         maven("https://central.sonatype.com/repository/maven-snapshots/") {
             name = "GraphiksSnapshots"
             content {
